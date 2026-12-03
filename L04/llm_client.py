@@ -42,15 +42,13 @@ def make_client(provider: str | None = None) -> tuple[OpenAI, str]:
 
 def chat(messages: list[dict], provider: str | None = None, temperature: float = 0.7) -> str:
     client, model = make_client(provider)
-    response = client.chat.completions.create(model=model, messages=messages,
-                                              temperature=temperature)
+    response = client.chat.completions.create(model=model, messages=messages)
     return response.choices[0].message.content
 
 
 def stream(messages: list[dict], provider: str | None = None, temperature: float = 0.7) -> Iterator[str]:
     client, model = make_client(provider)
-    for chunk in client.chat.completions.create(model=model, messages=messages,
-                                                temperature=temperature, stream=True):
+    for chunk in client.chat.completions.create(model=model, messages=messages, stream=True):
         delta = chunk.choices[0].delta.content if chunk.choices else None
         if delta:
             yield delta

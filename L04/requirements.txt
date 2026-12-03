@@ -1,6 +1,7 @@
-ollama>=0.4
-openai>=1.50
-tiktoken>=0.8
-pydantic>=2.7
-python-dotenv>=1.0
-requests>=2.31
+ollama
+openai
+tiktoken
+pydantic
+python-dotenv
+requests
+
