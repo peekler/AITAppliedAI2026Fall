@@ -1,0 +1,6 @@
+ollama
+openai
+tiktoken
+pydantic
+python-dotenv
+requests
